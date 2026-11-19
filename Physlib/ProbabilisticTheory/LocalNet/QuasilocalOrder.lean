@@ -166,15 +166,18 @@ section DirectedOrder
 variable [IsDirectedOrder R] [Nonempty R]
 
 /-- The cone of positive global observables. -/
-noncomputable def posCone : AddGroupCone N.Quasilocal where
+noncomputable def posCone : AddSubmonoid N.Quasilocal where
   carrier := positive N
   zero_mem' := ⟨Classical.arbitrary R, 0, le_rfl, map_zero _⟩
   add_mem' := add_mem_pos
-  eq_zero_of_mem_of_neg_mem' := eq_zero_of_mem_pos_of_neg_mem_pos
+
+/-- The cone of positive global observables contains no nonzero `x` together with `-x`. -/
+lemma posCone_isPointed : (posCone (N := N)).IsPointed :=
+  fun _ hx hnx => eq_zero_of_mem_pos_of_neg_mem_pos hx hnx
 
 /-- The order on global observables induced by local positivity. -/
 noncomputable instance : PartialOrder N.Quasilocal :=
-  PartialOrder.mkOfAddGroupCone posCone
+  PartialOrder.ofAddSubmonoid posCone_isPointed
 
 /-- `x ≤ y` exactly when `y - x` has a positive local representative. -/
 lemma le_iff {x y : N.Quasilocal} :
@@ -186,7 +189,7 @@ lemma nonneg_iff {x : N.Quasilocal} : 0 ≤ x ↔ x ∈ positive N := by
 
 /-- Adding the same global observable preserves a comparison. -/
 instance : IsOrderedAddMonoid N.Quasilocal :=
-  IsOrderedAddMonoid.mkOfCone posCone
+  IsOrderedAddMonoid.ofAddSubmonoid posCone_isPointed
 
 /-- Nonnegative scaling preserves comparisons between global observables. -/
 instance : PosSMulMono ℝ N.Quasilocal where
