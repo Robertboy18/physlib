@@ -298,6 +298,12 @@ lemma differentiable_action {d} (Λ : LorentzGroup d) (A : ElectromagneticPotent
   exact (ContinuousLinearMap.differentiable (Lorentz.Vector.actionCLM Λ)).comp
     (hA.comp (ContinuousLinearMap.differentiable (Lorentz.Vector.actionCLM Λ⁻¹)))
 
+/-- The underlying function of `Λ • A` is differentiable if `A` is. -/
+@[fun_prop]
+lemma differentiable_action_val {d} (Λ : LorentzGroup d) (A : ElectromagneticPotential d)
+    (hA : Differentiable ℝ A) : Differentiable ℝ (Λ • A).val :=
+  differentiable_action Λ A hA
+
 @[fun_prop]
 lemma contDiff_action {d} (Λ : LorentzGroup d) (A : ElectromagneticPotential d)
     (hA : ContDiff ℝ n A) : ContDiff ℝ n (fun x => Λ • A (Λ⁻¹ • x)) := by

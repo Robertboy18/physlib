@@ -128,10 +128,9 @@ theorem cfc_toMat_eq_sum_smul_proj : (A.cfc f).mat =
   rw [A.mat_cfc, A.H.cfc_eq, Matrix.IsHermitian.cfc]
   have h : ( Matrix.diagonal ( RCLike.ofReal ∘ f ∘ Matrix.IsHermitian.eigenvalues A.H ) : Matrix d d 𝕜 ) = ∑ i, f ( A.H.eigenvalues i ) • Matrix.single i i 1 := by
     ext i j ; by_cases hij : i = j <;> simp [ hij ];
-    · simp [ Matrix.sum_apply, Matrix.single ];
+    · simp [ Matrix.single ];
       simp [ Algebra.smul_def ];
-    · rw [Finset.sum_apply, Finset.sum_apply]
-      simp_all
+    · simp_all
   rw [h]
   simp [Matrix.single, Matrix.mul_assoc]
   congr! 1
